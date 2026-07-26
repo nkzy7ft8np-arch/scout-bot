@@ -1,0 +1,22 @@
+name: Weekly Scout Update
+
+on:
+  schedule:
+    # Her Pazartesi TSİ 22:00 (19:00 UTC)
+    - cron: '0 19 * * 1'
+  workflow_dispatch: # İstediğin an elinle de çalıştırabilmen için
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+      - name: Install dependencies
+        run: |
+          pip install pandas gspread google-auth requests beautifulsoup4
+      - name: Run Scout Script
+        run: python main.py
